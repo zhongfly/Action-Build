@@ -36,11 +36,13 @@ jobs:
         run: |
           ${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager "build-tools;35.0.0"
 
-      - name: Setup Gradle
-        uses: null2264/actions/gradle-java-setup@240857a3fa6e2667311da86417c637d4f59e8d75
+      - name: Setup Java
+        uses: actions/setup-java@v6
         with:
-          java: 21
-          distro: temurin
+          java-version: 21
+          distribution: temurin
+
+      - uses: gradle/actions/setup-gradle@v6
 
       - name: Copy CI gradle.properties
         run: |
